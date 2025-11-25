@@ -1,0 +1,39 @@
+name: CI Quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint imports (isort)
+        run: isort --check-only textutils tests
+
+      - name: Lint code (pylint)
+        run: pylint textutils tests
+
+      - name: Build (compile all)
+        run: python -m compileall -q .
+
+      - name: Run tests with coverage
+        run: |
+          coverage run -m pytest -q
+          coverage xml
+
+      - name: Enforce coverage threshold
+        run: coverage report --fail-under=85

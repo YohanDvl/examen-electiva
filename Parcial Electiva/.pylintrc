@@ -1,0 +1,11 @@
+[MASTER]
+ignore=venv
+
+[MESSAGES CONTROL]
+disable=missing-module-docstring,missing-class-docstring,missing-function-docstring,trailing-newlines
+
+[FORMAT]
+max-line-length=100
+
+[BASIC]
+good-names=i,j,k,ex,Run,_,aa,bb
